@@ -1,0 +1,61 @@
+# Skadi-Hello-World — Project Conventions
+
+You are building the Skadi Hello World — a Next.js app that showcases Skadi and Cursor Agent working together, with auth built in.
+
+## Stack
+
+- **Framework:** Next.js 15+ (App Router)
+- **Language:** TypeScript (strict mode)
+- **Styling:** Tailwind CSS
+- **Auth:** Auth.js v5 (next-auth) with GitHub OAuth + credentials provider
+- **Package Manager:** npm
+
+## Architecture
+
+- `/app` — App Router pages (home, dashboard, login, api routes)
+- `/components` — Reusable React components
+- `/lib` — Auth config, utilities, type definitions
+- `/types` — Shared TypeScript types
+
+## Auth Strategy
+
+- Auth.js v5 with `@auth/nextjs`
+- Two providers:
+  - **GitHub OAuth** — for social login
+  - **Credentials provider** — email/password with JWT
+- Prisma with SQLite for user storage (simple, no external DB needed)
+- Pages: `/login`, `/api/auth/*`, protected dashboard at `/dashboard`
+- Sign-out, session display, auth-aware navigation
+
+## Conventions
+
+- TypeScript strict mode — no `any` unless absolutely necessary
+- Server components by default, client components only where interactivity is needed (`"use client"`)
+- Proper loading states (`loading.tsx`) and error boundaries (`error.tsx`)
+- Responsive design with Tailwind
+- Semantic HTML where possible
+- Clean, readable code — no tangled logic
+- Environment variables in `.env.local` (template in `.env.example`)
+
+## Project Name & Look
+
+- Title: "Skadi's Hello World"
+- Color scheme: Cool blues, ice whites, frost accents (the Skadi palette)
+- Should look clean and polished — this is a showcase project
+- Hero section explaining the story of Skadi
+- Login page that fits the theme
+- Dashboard page showing: user info, session details, and a "this project was built by Skadi + Cursor Agent" credit
+
+## Git
+
+- `main` branch
+- Meaningful commit messages
+- Don't commit secrets or `.env.local`
+- Add a proper `.gitignore` (Next.js defaults)
+
+## What NOT to do
+
+- Don't add complex middleware unless needed
+- Don't over-engineer — this is a hello-world showcase, not production
+- Don't use external databases (SQLite via Prisma is fine)
+- Don't skip error handling or loading states

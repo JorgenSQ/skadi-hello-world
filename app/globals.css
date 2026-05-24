@@ -1,26 +1,47 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --midnight: #0b1426;
+  --midnight-light: #121f38;
+  --ice: #e8f4fc;
+  --frost: #a8c8e8;
+  --aurora: #6ee7d9;
+  --aurora-dim: #3db8aa;
+  --glacier: #1e3a5f;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-midnight: var(--midnight);
+  --color-midnight-light: var(--midnight-light);
+  --color-ice: var(--ice);
+  --color-frost: var(--frost);
+  --color-aurora: var(--aurora);
+  --color-aurora-dim: var(--aurora-dim);
+  --color-glacier: var(--glacier);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+body {
+  background: var(--midnight);
+  color: var(--ice);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.skadi-gradient {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(110, 231, 217, 0.15), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 60%, rgba(168, 200, 232, 0.08), transparent),
+    radial-gradient(ellipse 50% 30% at 10% 80%, rgba(30, 58, 95, 0.4), transparent),
+    var(--midnight);
+}
+
+.frost-card {
+  background: rgba(18, 31, 56, 0.6);
+  border: 1px solid rgba(168, 200, 232, 0.15);
+  backdrop-filter: blur(12px);
+}
+
+.aurora-glow {
+  box-shadow: 0 0 40px rgba(110, 231, 217, 0.15);
 }
